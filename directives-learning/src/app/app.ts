@@ -13,6 +13,7 @@ export class App {
   myclass: string = ""; // Add this property
   b:boolean;
   country:string | null = null;
+  cities:string[] = ["New Delhi", "Mumbai", "Banglore", "Hyderabad"];
 
   constructor() {
     if (this.marks >= 35) {
