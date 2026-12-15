@@ -13,4 +13,21 @@
 
   <div *ngIf="!b" style="background-color: red;">Better luck next time..!!</div>
 
+  <h4>ngSwitch Example</h4>
+
+    <select [(ngModel)]="country">
+      <option>India</option>
+      <option>USA</option>
+      <option>UK</option>
+      <option>Japan</option> 
+   </select>
+
+   <div [ngSwitch]="country">
+      <p *ngSwitchCase="'India'">India Details Here</p>
+      <p *ngSwitchCase="'USA'">USA Details Here</p>
+      <p *ngSwitchCase="'UK'">UK Details Here</p>
+      <p *ngSwitchCase="'Japan'">Japan Details Here</p>
+      <p *ngSwitchDefault>Please select country</p>
+   </div>
+
 </div>

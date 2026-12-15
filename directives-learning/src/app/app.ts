@@ -12,6 +12,7 @@ export class App {
   mycolor: string = "";
   myclass: string = ""; // Add this property
   b:boolean;
+  country:string | null = null;
 
   constructor() {
     if (this.marks >= 35) {
