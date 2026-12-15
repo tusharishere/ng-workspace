@@ -1,10 +1,16 @@
 <div>
-   <h3>Style Directive Example</h3>
+  <h3>Style Directive Example</h3>
 
   <div [style.color]="mycolor">{{marks}}</div>
 
   <h3>ngClass Directive Example</h3>
 
   <div [ngClass]="myclass">{{marks}}</div>
-  
+
+  <h3>ngIf Directive Example</h3>
+
+  <div *ngIf="b" style="background-color:blue;">Congratulations...!!</div>
+
+  <div *ngIf="!b" style="background-color: red;">Better luck next time..!!</div>
+
 </div>

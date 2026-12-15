@@ -7,18 +7,21 @@ import { Component, signal } from '@angular/core';
   styleUrl: './app.css'
 })
 export class App {
-  marks: number = 36;
+  marks: number = 20;
 
   mycolor: string = "";
   myclass: string = ""; // Add this property
+  b:boolean;
 
   constructor() {
     if (this.marks >= 35) {
       this.mycolor = "green";
       this.myclass = "class1";
+      this.b=true;
     } else {
       this.mycolor = "red";
       this.myclass = "class2";
+      this.b=false;
     }
   }
 }
