@@ -1,0 +1,86 @@
+
+<h1>Angular Forms Development</h1>
+
+<form #bookForm="ngForm" (ngSubmit)="onSubmitClick()">
+
+    <!-- Book Name -->
+    Book Name:
+    <input type="text"
+           name="bookname"
+           [(ngModel)]="bookname"
+           minlength="3"
+           maxlength="8"
+           required
+           #control1="ngModel"/>
+
+    <span class="error"
+          *ngIf="control1.touched && control1.errors?.['required']">
+        Book name is required
+    </span>
+
+    <span class="error"
+          *ngIf="control1.touched && control1.errors?.['minlength']">
+        Minimum 3 characters required
+    </span>
+
+    <span class="error"
+          *ngIf="control1.touched && control1.errors?.['maxlength']">
+        Maximum 8 characters allowed
+    </span>
+
+    <br/><br/>
+
+    <!-- Book Price -->
+    Book Price:
+    <input type="number"
+           name="bookprice"
+           [(ngModel)]="bookprice"
+           required
+           min="1"
+           #control2="ngModel"/>
+
+    <span class="error"
+          *ngIf="control2.touched && control2.errors?.['required']">
+        Book price is required
+    </span>
+
+    <span class="error"
+          *ngIf="control2.touched && control2.errors?.['min']">
+        Book price must be greater than 0
+    </span>
+
+    <br/><br/>
+
+    <!-- Book Author -->
+    Book Author:
+    <input type="text"
+           name="authorname"
+           [(ngModel)]="authorname"
+           required
+           minlength="3"
+           maxlength="20"
+           #control3="ngModel"/>
+
+    <span class="error"
+          *ngIf="control3.touched && control3.errors?.['required']">
+        Author name is required
+    </span>
+
+    <span class="error"
+          *ngIf="control3.touched && control3.errors?.['minlength']">
+        Minimum 3 characters required
+    </span>
+
+    <span class="error"
+          *ngIf="control3.touched && control3.errors?.['maxlength']">
+        Maximum 20 characters allowed
+    </span>
+
+    <br/><br/>
+
+    <!-- Submit Button -->
+    <input type="submit"
+           value="Submit"
+           [disabled]="bookForm.invalid"/>
+
+</form>
